@@ -1,4 +1,4 @@
-Guide to upgrading PostgreSQL version `>= 12` to version `14` using `pg_dump` and `psql`. Based on [Upgrade a PostgreSQL database with docker.](https://hollo.me/devops/upgrade-postgresql-database-with-docker.html)
+This is a guide to upgrading PostgreSQL version `>= 12` to version `16` or later using `pg_dump` and `psql`. It is based on [Upgrade a PostgreSQL database with docker.](https://hollo.me/devops/upgrade-postgresql-database-with-docker.html)
 
 **Note:** following this guide you'd need to stop some containers and it would make your plausible instance temporarily unavailable.
 
@@ -51,12 +51,12 @@ SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
 ```
 
-5. Edit `docker-compose.yml` to use new PostgreSQL version, here we update from `v12` to `v14`, alpine flavour.
+5. Edit `docker-compose.yml` to use new PostgreSQL version, here we update from version 12 to version 16, alpine flavour.
 
 ```diff
   plausible_db:
 -   image: postgres:12
-+   image: postgres:14-alpine
++   image: postgres:16-alpine
     restart: always
     volumes:
       - db-data:/var/lib/postgresql/data
@@ -146,7 +146,6 @@ CREATE EXTENSION
 > docker compose up -d
 [+] Running 4/4
  ⠿ Container hosting-plausible_events_db-1  Running           0.0s
- ⠿ Container hosting-mail-1                 Running           0.0s
  ⠿ Container hosting-plausible_db-1         Started           0.5s
  ⠿ Container hosting-plausible-1            Started           0.5s
 ```
