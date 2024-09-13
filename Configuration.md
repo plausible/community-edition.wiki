@@ -111,7 +111,7 @@ Configures the URL for ClickHouse database.
 
 ### Google
 
-For step-by-step integration with Google [see our wiki guide.](../google-integration)
+For step-by-step integration with Google [see our wiki guide.](./google-integration)
 
 #### GOOGLE_CLIENT_ID
 
