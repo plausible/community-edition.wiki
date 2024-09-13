@@ -16,7 +16,9 @@ BASE_URL=https://plausible.example.com
 
 #### SECRET_KEY_BASE
 
-Configures the secret used for sessions in the dashboard, doesn't have any defaults and needs to be provided in the ENV vars, can be generated with OpenSSL:
+Configures the secret used for sessions in the dashboard and for generating other secrets like TOTP Vault Key. It doesn't have any defaults and needs to be provided in the ENV vars.
+
+It can be generated with OpenSSL:
 
 ```console
 $ openssl rand -base64 48
@@ -30,11 +32,13 @@ SECRET_KEY_BASE=GLVzDZW04FzuS1gMcmBRVhwgd4Gu9YmSl/k/TqfTUXti7FLBd7aflXeQDdwCj6Cz
 > [!WARNING]
 > Don't use this exact value or someone would be able to sign a cookie with `user_id=1` and log in as the admin!
 
----
+### Registration
 
 #### TOTP_VAULT_KEY
 
-Configures the secret used for encrypting TOTP secrets at rest using AES256-GCM, doesn't have any defaults and needs to be provided in the ENV vars, can be generated with OpenSSL:
+Default: generated from `SECRET_KEY_BASE`
+
+Configures the secret used for encrypting TOTP secrets at rest using AES256-GCM. It can be generated with OpenSSL:
 
 ```console
 $ openssl rand -base64 32
@@ -44,8 +48,6 @@ dsxvbn3jxDd16az2QpsX5B8O+llxjQ2SJE2i5Bzx38I=
 ```env
 TOTP_VAULT_KEY=dsxvbn3jxDd16az2QpsX5B8O+llxjQ2SJE2i5Bzx38I=
 ```
-
-### Registration
 
 #### DISABLE_REGISTRATION
 
