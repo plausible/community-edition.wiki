@@ -1,4 +1,4 @@
-Plausible CE is configured with environment variables, by default supplied via [environment file.](https://docs.docker.com/compose/environment-variables/) Please see our [quick start](..#quick-start) for how to create one.
+Plausible CE is configured with environment variables. You can either add them to your [compose.yml](https://github.com/plausible/community-edition/blob/dddf076d506088c7e5d542ca8df4bbf876cd406d/compose.yml#L55-L59) directly or create [compose.override.yml](https://docs.docker.com/compose/multiple-compose-files/merge/) and add them there to avoid git merge conflicts during an upgrade.
 
 ## Required
 
@@ -63,7 +63,7 @@ Restricts registration of new users. Possible values are `true` (full restrictio
 
 Default: `false`
 
-When enabled, new users need to verify their email addressby following a link delivered to their mailbox. Please configure your server for SMTP to receive this email. You can find Plausible's SMTP configuration options under [below.](#email)
+When enabled, new users need to verify their email address by following a link delivered to their mailbox. You can find Plausible's SMTP configuration options under [below.](#email)
 
 If something went wrong you can run this command to verify all users in the database:
 
