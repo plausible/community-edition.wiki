@@ -135,7 +135,7 @@ GOOGLE_CLIENT_SECRET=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
 
 Plausible CE uses the country database created by [db-ip](https://db-ip.com/) for enriching analytics data with visitor countries. The database is shipped within the container image and country data collection happens automatically.
 
-Optionally, you can provide a different database. For example, you can use [MaxMind](https://www.maxmind.com) services and [enable city-level geolocation.](../maxmind-integration)
+Optionally, you can provide a different database. For example, you can use [MaxMind](https://www.maxmind.com) services and [enable city-level geolocation.](./maxmind-integration)
 
 ---
 
@@ -157,7 +157,7 @@ This file is used to turn GeoName IDs into human readable strings for display on
 
 #### MAXMIND_LICENSE_KEY
 
-If set, this environment variable takes precedence over [IP_GEOLOCATION_DB](#ip_geolocation_db) and makes Plausible download (and keep up to date) a free MaxMind GeoLite2 MMDB of the selected edition. See [our wiki guide](../maxmind-integration) for integration instructions.
+If set, this environment variable takes precedence over [IP_GEOLOCATION_DB](#ip_geolocation_db) and makes Plausible download (and keep up to date) a free MaxMind GeoLite2 MMDB of the selected edition. See [our wiki guide](./maxmind-integration) for integration instructions.
 
 ---
 
