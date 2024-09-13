@@ -1,8 +1,6 @@
 Plausible is configured with environment variables, by default supplied via [.env](..#quick-start) file.
 
-Here're the currently supported ENV vars:
-
-### Required
+## Required
 
 #### BASE_URL
 
@@ -31,6 +29,8 @@ SECRET_KEY_BASE=GLVzDZW04FzuS1gMcmBRVhwgd4Gu9YmSl/k/TqfTUXti7FLBd7aflXeQDdwCj6Cz
 
 > [!WARNING]
 > Don't use this exact value or someone would be able to sign a cookie with `user_id=1` and log in as the admin!
+
+## Optional
 
 ### Registration
 
