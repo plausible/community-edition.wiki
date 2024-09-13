@@ -1,4 +1,4 @@
-Plausible CE is configured with environment variables. You can either add them to your [compose.yml](https://github.com/plausible/community-edition/blob/dddf076d506088c7e5d542ca8df4bbf876cd406d/compose.yml#L55-L59) directly or create [compose.override.yml](https://docs.docker.com/compose/multiple-compose-files/merge/) and add them there to avoid git merge conflicts during an upgrade.
+Plausible CE is configured with environment variables. You can set them in your [`.env`](https://docs.docker.com/compose/environment-variables/variable-interpolation/#env-file) file and then either add them to your [compose.yml](https://github.com/plausible/community-edition/blob/dddf076d506088c7e5d542ca8df4bbf876cd406d/compose.yml#L55-L59) directly or create [compose.override.yml](https://docs.docker.com/compose/multiple-compose-files/merge/) and add them there to avoid git merge conflicts during an upgrade.
 
 ## Required
 
