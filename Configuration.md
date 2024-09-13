@@ -37,7 +37,7 @@ SECRET_KEY_BASE=GLVzDZW04FzuS1gMcmBRVhwgd4Gu9YmSl/k/TqfTUXti7FLBd7aflXeQDdwCj6Cz
 
 #### TOTP_VAULT_KEY
 
-Default: generated from `SECRET_KEY_BASE`
+Default: derived from `SECRET_KEY_BASE` using PBKDF2
 
 Configures the secret used for encrypting TOTP secrets at rest using AES256-GCM.
 
@@ -88,9 +88,12 @@ Configures the port to bind the listen socket for the HTTP web server.
 
 Configures the port to bind the listen socket for the HTTPS web server.
 
+> [!TIP]
+> If you set `HTTP_PORT=80` and `HTTPS_PORT=443`, Plausible will try to issue (and keep up to date) TLS certificates from Let's Encrypt.
+
 ### Database
 
-Plausible uses PostgreSQL for storing user data and ClickhouseDB for analytics data. Use the following variables to configure them.
+Plausible uses PostgreSQL for storing user data and ClickHouse -- for analytics data.
 
 ---
 
@@ -110,13 +113,12 @@ Configures the URL for ClickHouse database.
 
 ### Google
 
-For step-by-step integration with Google [see our guide.](../google-integration)
+For step-by-step integration with Google [see our wiki guide.](../google-integration)
 
 #### GOOGLE_CLIENT_ID
 
-The Client ID from the Google API Console for your project. Not set by default.
+The Client ID from the Google API Console for your project.
 
-<sub><kbd>.env</kbd></sub>
 ```env
 GOOGLE_CLIENT_ID=140927866833-002gqg48rl4iku76lbkk0qhu0i0m7bia.apps.googleusercontent.com
 ```
@@ -125,9 +127,8 @@ GOOGLE_CLIENT_ID=140927866833-002gqg48rl4iku76lbkk0qhu0i0m7bia.apps.googleuserco
 
 #### GOOGLE_CLIENT_SECRET
 
-The Client Secret from the Google API Console for your project. Not set by default.
+The Client Secret from the Google API Console for your project.
 
-<sub><kbd>.env</kbd></sub>
 ```env
 GOOGLE_CLIENT_SECRET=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
 ```
@@ -144,7 +145,7 @@ Optionally, you can provide a different database. For example, you can use [MaxM
 
 Default: `/app/lib/plausible-0.0.1/priv/geodb/dbip-country.mmdb.gz`
 
-This database is used to lookup GeoName IDs for IP addresses. If not set, defaults to the [file](https://github.com/plausible/analytics/blob/v2.0.0/Dockerfile#L47) shipped within the container image.
+This database is used to lookup GeoName IDs for IP addresses. If not set, defaults to the [file](https://github.com/plausible/analytics/blob/v2.1.1/Dockerfile#L47) shipped within the container image.
 
 ---
 
@@ -158,7 +159,7 @@ This file is used to turn GeoName IDs into human readable strings for display on
 
 #### MAXMIND_LICENSE_KEY
 
-If set, this ENV variable takes precedence over [IP_GEOLOCATION_DB](#ip_geolocation_db) and makes Plausible download (and keep up to date) a free MaxMind GeoLite2 MMDB of the selected edition. See [our wiki page](#../maxmind-integration) for integration instructions.
+If set, this environment variable takes precedence over [IP_GEOLOCATION_DB](#ip_geolocation_db) and makes Plausible download (and keep up to date) a free MaxMind GeoLite2 MMDB of the selected edition. See [our wiki guide](../maxmind-integration) for integration instructions.
 
 ---
 
@@ -166,7 +167,7 @@ If set, this ENV variable takes precedence over [IP_GEOLOCATION_DB](#ip_geolocat
 
 Default: `GeoLite2-City`
 
-MaxMind database edition to use (only if [MAXMIND_LICENSE_KEY](#maxmind_license_key) is set)
+MaxMind database edition to use (only if [MAXMIND_LICENSE_KEY](#maxmind_license_key) is set).
 
 ### Email
 
