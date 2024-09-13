@@ -1,4 +1,4 @@
-Plausible is configured with environment variables, by default supplied via [.env](../..#quick-start) file.
+Plausible is configured with environment variables, by default supplied via [.env](..#quick-start) file.
 
 Here're the currently supported ENV vars:
 
