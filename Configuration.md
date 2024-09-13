@@ -1,6 +1,4 @@
-Plausible CE is configured with environment variables, by default supplied via [environment file.](https://docs.docker.com/compose/environment-variables/)
-
-Please see our [quick start](../#quick-start) for how to create one.
+Plausible CE is configured with environment variables, by default supplied via [environment file.](https://docs.docker.com/compose/environment-variables/) Please see our [quick start](..#quick-start) for how to create one.
 
 ## Required
 
