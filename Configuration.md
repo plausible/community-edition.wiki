@@ -1,4 +1,4 @@
-Plausible is configured with environment variables, by default supplied via [.env](..#quick-start) file.
+Plausible CE is configured with environment variables, by default supplied via [.env](..#quick-start) file.
 
 ## Required
 
@@ -6,6 +6,7 @@ Plausible is configured with environment variables, by default supplied via [.en
 
 Configures the base URL to use in link generation and Cross-Site WebSocket Hijacking (CSWSH) checks, doesn't have any defaults and needs to be provided in the ENV vars
 
+<sub><kbd>.env</kbd></sub>
 ```env
 BASE_URL=https://plausible.example.com
 ```
@@ -23,6 +24,7 @@ $ openssl rand -base64 48
 GLVzDZW04FzuS1gMcmBRVhwgd4Gu9YmSl/k/TqfTUXti7FLBd7aflXeQDdwCj6Cz
 ```
 
+<sub><kbd>.env</kbd></sub>
 ```env
 SECRET_KEY_BASE=GLVzDZW04FzuS1gMcmBRVhwgd4Gu9YmSl/k/TqfTUXti7FLBd7aflXeQDdwCj6Cz
 ```
@@ -45,6 +47,7 @@ $ openssl rand -base64 32
 dsxvbn3jxDd16az2QpsX5B8O+llxjQ2SJE2i5Bzx38I=
 ```
 
+<sub><kbd>.env</kbd></sub>
 ```env
 TOTP_VAULT_KEY=dsxvbn3jxDd16az2QpsX5B8O+llxjQ2SJE2i5Bzx38I=
 ```
@@ -112,6 +115,7 @@ For step-by-step integration with Google [see our guide.](../google-integration)
 
 The Client ID from the Google API Console for your project. Not set by default.
 
+<sub><kbd>.env</kbd></sub>
 ```env
 GOOGLE_CLIENT_ID=140927866833-002gqg48rl4iku76lbkk0qhu0i0m7bia.apps.googleusercontent.com
 ```
@@ -122,6 +126,7 @@ GOOGLE_CLIENT_ID=140927866833-002gqg48rl4iku76lbkk0qhu0i0m7bia.apps.googleuserco
 
 The Client Secret from the Google API Console for your project. Not set by default.
 
+<sub><kbd>.env</kbd></sub>
 ```env
 GOOGLE_CLIENT_SECRET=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
 ```
