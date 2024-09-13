@@ -1,4 +1,6 @@
-Plausible CE is configured with environment variables, by default supplied via [environment file.](https://docs.docker.com/compose/environment-variables/) Please see our [quick start](../#quick-start) for how to create one.
+Plausible CE is configured with environment variables, by default supplied via [environment file.](https://docs.docker.com/compose/environment-variables/)
+
+Please see our [quick start](../#quick-start) for how to create one.
 
 ## Required
 
@@ -37,17 +39,19 @@ SECRET_KEY_BASE=GLVzDZW04FzuS1gMcmBRVhwgd4Gu9YmSl/k/TqfTUXti7FLBd7aflXeQDdwCj6Cz
 
 Default: generated from `SECRET_KEY_BASE`
 
-Configures the secret used for encrypting TOTP secrets at rest using AES256-GCM. It can be generated with OpenSSL:
+Configures the secret used for encrypting TOTP secrets at rest using AES256-GCM.
+
+It can be generated with OpenSSL:
 
 ```console
 $ openssl rand -base64 32
 dsxvbn3jxDd16az2QpsX5B8O+llxjQ2SJE2i5Bzx38I=
 ```
-
-<sub><kbd>.env</kbd></sub>
 ```env
 TOTP_VAULT_KEY=dsxvbn3jxDd16az2QpsX5B8O+llxjQ2SJE2i5Bzx38I=
 ```
+
+---
 
 #### DISABLE_REGISTRATION
 
@@ -78,11 +82,11 @@ Default: `8000`
 
 Configures the port to bind the listen socket for the HTTP web server.
 
+---
+
 #### HTTPS_PORT
 
 Configures the port to bind the listen socket for the HTTPS web server.
-
----
 
 ### Database
 
