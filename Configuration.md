@@ -1,4 +1,4 @@
-Plausible is configured with environment variables, by default supplied via [.env](../../#quick-start) file.
+Plausible is configured with environment variables, by default supplied via [.env](../..#quick-start) file.
 
 Here're the currently supported ENV vars:
 
@@ -6,14 +6,11 @@ Here're the currently supported ENV vars:
 
 #### BASE_URL
 
-Configures the base URL to use in link generation, doesn't have any defaults and needs to be provided in the ENV vars
+Configures the base URL to use in link generation and Cross-Site WebSocket Hijacking (CSWSH) checks, doesn't have any defaults and needs to be provided in the ENV vars
 
 ```env
 BASE_URL=https://plausible.example.com
 ```
-
-> [!NOTE]
-> In production systems, this should be your ingress host (CDN or proxy).
 
 ---
 
