@@ -1,5 +1,20 @@
 Plausible CE is configured with environment variables. You can set them in your [.env](https://docs.docker.com/compose/environment-variables/variable-interpolation/#env-file) file and then either add them to your [compose.yml](https://github.com/plausible/community-edition/blob/dddf076d506088c7e5d542ca8df4bbf876cd406d/compose.yml#L55-L59) directly or create [compose.override.yml](https://docs.docker.com/compose/multiple-compose-files/merge/) and add them there to avoid git merge conflicts during an upgrade.
 
+Here's how to do the latter.
+
+1. Create the override compose file:
+
+    ```console
+    $ cat > compose.override.yml << EOF
+    services:
+      plausible:
+        environment:
+          - SMTP_HOST_ADDR
+    EOF
+    
+    $ echo "SMTP_HOST_ADDR=smtp.gmail.com" >> .env
+    ```
+
 ## Required
 
 #### BASE_URL
@@ -193,13 +208,13 @@ The email id to use for as _from_ address of all communications from Plausible.
 
 #### MAILER_NAME
 
-The display name for the sender (_from_).
+The display name for the sender. If not set, the sender would show up as the email address set in MAILER_EMAIL.
 
 ---
 
 #### SMTP_HOST_ADDR
 
-The host address of your SMTP relay.
+The host address of your SMTP relay. If not set, the SMTP client tries to send the email directly. For that to work and for the email not to end up in spam, your machine needs to be allowed to make outgoing connections to port 25 and your sender domain from MAILER_EMAIL needs to have some DNS records like SPF or DKIM set.
 
 #### SMTP_HOST_PORT
 
