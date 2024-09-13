@@ -1,3 +1,8 @@
+> [!WARNING]
+> Using city-level databases like MaxMind's GeoLite2-City requires ~1GB more RAM.
+
+This guide shows how to add city-level geolocation to Plausible in five easy steps!
+
 1. Create an account [here.](https://www.maxmind.com/en/geolite2/signup)
 
 2. Navigate to your license keys
@@ -15,6 +20,4 @@ $ echo "MAXMIND_LICENSE_KEY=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" >> .env
 $ docker compose up -d
 ```
 
-Done! Now the geolocation databases would be automatically downloaded and kept up to date.
-
-Note that using city-level databases like MaxMind's GeoLite2-City requires ~1GB more RAM.
+5. Done! Now the geolocation databases would be automatically downloaded and kept up to date.
