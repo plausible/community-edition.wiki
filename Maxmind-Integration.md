@@ -18,6 +18,8 @@ This guide shows how to add city-level geolocation to Plausible in three easy st
     $ echo "MAXMIND_LICENSE_KEY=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" >> .env
     $ echo "MAXMIND_EDITION=GeoLite2-City" >> .env
     $ docker compose up -d
+    $ docker compose exec plausible env | grep MAXMIND_LICENSE_KEY
+    MAXMIND_LICENSE_KEY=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
     ```
 
 Done! Now the geolocation databases would be automatically downloaded and kept up to date.
