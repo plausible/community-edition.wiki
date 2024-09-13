@@ -11,7 +11,7 @@ This guide shows how to add city-level geolocation to Plausible in three easy st
 ![generate](https://github.com/user-attachments/assets/62c40f45-7dd3-43e4-a461-40e47c782474)
 ![after-generate](https://github.com/user-attachments/assets/4a96bbdf-0707-4026-9798-3179077c2358)
 
-3. Add [MAXMIND_LICENSE_KEY](./configuration#maxmind_license_key) and [MAXMIND_EDITION](./configuration#maxmind_edition) environmental variables to your [environment file.](https://docs.docker.com/compose/environment-variables/) and restart the container.
+3. Add [MAXMIND_LICENSE_KEY](./configuration#maxmind_license_key) and [MAXMIND_EDITION](./configuration#maxmind_edition) environmental variables to your environment or compose file and restart the container.
 
     ```console
     $ cd plausible-ce
