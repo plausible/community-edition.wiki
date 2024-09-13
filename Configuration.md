@@ -4,9 +4,8 @@ Plausible CE is configured with environment variables, by default supplied via [
 
 #### BASE_URL
 
-Configures the base URL to use in link generation and Cross-Site WebSocket Hijacking (CSWSH) checks, doesn't have any defaults and needs to be provided in the ENV vars
+Configures the base URL to use in link generation and Cross-Site WebSocket Hijacking (CSWSH) checks, doesn't have any defaults and needs to be provided.
 
-<sub><kbd>.env</kbd></sub>
 ```env
 BASE_URL=https://plausible.example.com
 ```
@@ -15,7 +14,7 @@ BASE_URL=https://plausible.example.com
 
 #### SECRET_KEY_BASE
 
-Configures the secret used for sessions in the dashboard and for generating other secrets like TOTP Vault Key. It doesn't have any defaults and needs to be provided in the ENV vars.
+Configures the secret used for sessions in the dashboard and for generating other secrets like TOTP Vault Key. It doesn't have any defaults and needs to be provided.
 
 It can be generated with OpenSSL:
 
@@ -23,14 +22,12 @@ It can be generated with OpenSSL:
 $ openssl rand -base64 48
 GLVzDZW04FzuS1gMcmBRVhwgd4Gu9YmSl/k/TqfTUXti7FLBd7aflXeQDdwCj6Cz
 ```
-
-<sub><kbd>.env</kbd></sub>
 ```env
 SECRET_KEY_BASE=GLVzDZW04FzuS1gMcmBRVhwgd4Gu9YmSl/k/TqfTUXti7FLBd7aflXeQDdwCj6Cz
 ```
 
 > [!WARNING]
-> Don't use this exact value or someone would be able to sign a cookie with `user_id=1` and log in as the admin!
+> Don't use this exact value :)
 
 ## Optional
 
