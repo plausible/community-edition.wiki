@@ -1,4 +1,4 @@
-Integrating with Google either to get search keywords for hits from Google search or for imports from Universal Analytics can be frustrating.
+Integrating with Google either to get search keywords for hits from Google search or for imports from GA4 can be frustrating.
 
 The following screenshot-annotated guide shows how to do it all in an easy way: just follow the Google-colored arrows!
 
@@ -15,7 +15,7 @@ Here's the outline of what we'll do:
 - [Integrate with Google Search](#integrate-with-google-search)
   - [Enable APIs for Google Search integration](#enable-apis-for-google-search-integration)
   - [Link it with Plausible](#link-it-with-plausible)
-- [Import historical data from UA and GA4](#import-historical-data-from-ua-and-ga4)
+- [Import historical data from GA4](#import-historical-data-from-ga4)
   - [Enable APIs for exports on Google Cloud](#enable-apis-for-exports-on-google-cloud)
   - [Import into Plausible](#import-into-plausible)
 
@@ -107,28 +107,20 @@ That redirect URL should be `/auth/google/callback` on your Plausible instance's
 
 <img src="./images/3-oauth-client-created.png">
 
-Copy these to your [<kbd>plausible-conf.env</kbd>](./plausible-conf.env) and make sure to recreate the `plausible` container since the ENV vars provided on startup get "baked in"
+Copy these to your <kbd>.env</kbd> and restart the `plausible` container
 
-<sub><kbd>plausible-conf.env</kbd></sub>
+<sub><kbd>.env</kbd></sub>
 ```env
 GOOGLE_CLIENT_ID=974728454958-e1vcqqqs6hmoc394663kjrkgfajrifdg.apps.googleusercontent.com
 GOOGLE_CLIENT_SECRET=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
 ```
 <sub><kbd>console</kbd></sub>
 ```console
-$ docker compose stop plausible
-[+] Running 1/1
- ⠿ Container hosting-plausible-1  Stopped
-$ docker compose rm plausible
-? Going to remove hosting-plausible-1 Yes
-[+] Running 1/0
- ⠿ Container hosting-plausible-1  Removed
-$ docker compose -f docker-compose.yml -f reverse-proxy/docker-compose.caddy-gen.yml up -d
+$ docker compose up -d
 [+] Running 4/4
  ✔ Container hosting-plausible_events_db-1  Running    0.0s
  ✔ Container hosting-plausible_db-1         Running    0.0s
  ✔ Container hosting-plausible-1            Started    1.2s
- ✔ Container caddy-gen                      Running    0.0s
 [+] Running 3/3
  ⠿ Container hosting-plausible_db-1         Healthy 0.5s
  ⠿ Container hosting-plausible_events_db-1  Healthy 0.5s
@@ -136,8 +128,6 @@ $ docker compose -f docker-compose.yml -f reverse-proxy/docker-compose.caddy-gen
 $ docker compose exec plausible sh -c 'echo $GOOGLE_CLIENT_ID'
 974728454958-e1vcqqqs6hmoc394663kjrkgfajrifdg.apps.googleusercontent.com
 ```
-
-> You can omit <kbd>-f docker-compose.yml -f reverse-proxy/docker-compose.caddy-gen.yml</kbd> if you are not using Caddy
 
 #### Verify the chosen domain on Google Search console
 
@@ -205,7 +195,7 @@ Pick the property from Search Console.
 
 And now we should be able to drilldown into Google search terms like on [plausible.io](https://plausible.io/plausible.io/referrers/Google?source=Google)
 
-### Import historical data from UA and GA4
+### Import historical data from GA4
 
 Exporting historical data from Google requires enabling multiple APIs:
 
