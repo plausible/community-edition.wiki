@@ -109,25 +109,23 @@ That redirect URL should be `/auth/google/callback` on your Plausible instance's
 
 Copy these to your <kbd>.env</kbd> and restart the `plausible` container
 
-<sub><kbd>.env</kbd></sub>
+
 ```env
-GOOGLE_CLIENT_ID=974728454958-e1vcqqqs6hmoc394663kjrkgfajrifdg.apps.googleusercontent.com
-GOOGLE_CLIENT_SECRET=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
+
 ```
 <sub><kbd>console</kbd></sub>
 ```console
+$ cd plausible-ce # or wherever you cloned plausible-ce repo to
+
+$ echo "GOOGLE_CLIENT_ID=974728454958-e1vcqqqs6hmoc394663kjrkgfajrifdg.apps.googleusercontent.com" >> .env
+$ echo "GOOGLE_CLIENT_SECRET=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" >> .env
+
 $ docker compose up -d
-[+] Running 4/4
- ✔ Container hosting-plausible_events_db-1  Running    0.0s
- ✔ Container hosting-plausible_db-1         Running    0.0s
- ✔ Container hosting-plausible-1            Started    1.2s
-[+] Running 3/3
- ⠿ Container hosting-plausible_db-1         Healthy 0.5s
- ⠿ Container hosting-plausible_events_db-1  Healthy 0.5s
- ⠿ Container hosting-plausible-1            Started
 $ docker compose exec plausible sh -c 'echo $GOOGLE_CLIENT_ID'
 974728454958-e1vcqqqs6hmoc394663kjrkgfajrifdg.apps.googleusercontent.com
 ```
+
+👍
 
 #### Verify the chosen domain on Google Search console
 
