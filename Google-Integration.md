@@ -109,11 +109,6 @@ That redirect URL should be `/auth/google/callback` on your Plausible instance's
 
 Copy these to your <kbd>.env</kbd> and restart the `plausible` container
 
-
-```env
-
-```
-<sub><kbd>console</kbd></sub>
 ```console
 $ cd plausible-ce # or wherever you cloned plausible-ce repo to
 
