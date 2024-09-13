@@ -10,8 +10,6 @@ BASE_URL=https://plausible.example.com
 SECRET_KEY_BASE=As0fZsJlUpuFYSthRjT5Yflg/NlxkFKPRro72xMLXF8yInZ60s6xGGXYVqml+XN1
 ```
 
----
-
 ## Required
 
 #### BASE_URL
