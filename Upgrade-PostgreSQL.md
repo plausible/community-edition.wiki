@@ -1,7 +1,7 @@
 This is a guide to upgrading PostgreSQL version `>= 12` to version `16` or later using `pg_dump` and `psql`.
 It is based on [Upgrade a PostgreSQL database with docker.](https://hollo.me/devops/upgrade-postgresql-database-with-docker.html)
 
-**Note:** following this guide you'd need to stop some containers and it would make your plausible instance temporarily unavailable.
+**Note:** following this guide you'd need to stop some containers and it would make your Plausible instance temporarily unavailable.
 
 ---
 
