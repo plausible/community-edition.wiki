@@ -1,14 +1,4 @@
-Plausible CE is configured with environment variables, by default supplied via [environment file:](https://docs.docker.com/compose/environment-variables/)
-
-```console
-$ touch .env
-$ echo "BASE_URL=https://plausible.example.com" >> .env
-$ echo "SECRET_KEY_BASE=$(openssl rand -base64 48)" >> .env
-
-$ cat .env
-BASE_URL=https://plausible.example.com
-SECRET_KEY_BASE=GLVzDZW04FzuS1gMcmBRVhwgd4Gu9YmSl/k/TqfTUXti7FLBd7aflXeQDdwCj6Cz
-```
+Plausible CE is configured with environment variables, by default supplied via [environment file.](https://docs.docker.com/compose/environment-variables/) Please see our [quick start](../#quick-start) for how to create one.
 
 ## Required
 
