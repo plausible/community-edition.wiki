@@ -49,8 +49,11 @@ This guide covers how Plausible can be configured with compose override file to 
    services:
      plausible:
        ...
-       ports:
-         - 8000:80
+      ports:
+        - mode: ingress
+          target: 80
+          published: "8000"
+          protocol: tcp
    ...
    ```
 
