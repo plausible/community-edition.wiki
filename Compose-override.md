@@ -37,7 +37,7 @@ This guide covers how Plausible can be configured with compose override file to 
    services:
      plausible:
        ports: !override
-         - 8000:${HTTP_PORT}
+         - 8000:\${HTTP_PORT}
    EOF
    ```
 
