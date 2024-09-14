@@ -34,11 +34,11 @@ This guide covers how Plausible can be configured with compose override file to 
 
    ```console
    $ cat > compose.override.yml << EOF
-    services:
-      plausible:
-        ports: !override
-          - 8000:${HTTP_PORT}
-    EOF
+   services:
+     plausible:
+       ports: !override
+         - 8000:${HTTP_PORT}
+   EOF
    ```
 
 1. Check that Docker Compose recognizes overrides as well.
@@ -49,11 +49,11 @@ This guide covers how Plausible can be configured with compose override file to 
    services:
      plausible:
        ...
-      ports:
-        - mode: ingress
-          target: 80
-          published: "8000"
-          protocol: tcp
+       ports:
+         - mode: ingress
+           target: 80
+           published: "8000"
+           protocol: tcp
    ...
    ```
 
