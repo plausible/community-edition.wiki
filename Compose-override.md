@@ -8,7 +8,6 @@ This guide covers how Plausible can be configured with compose override file to 
       plausible:
         environment:
           - SMTP_HOST_ADDR
-          - 
     EOF
     
     $ echo "SMTP_HOST_ADDR=smtp.gmail.com" >> .env
