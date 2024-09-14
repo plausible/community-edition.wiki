@@ -1,19 +1,4 @@
-Plausible CE is configured with environment variables. You can set them in your [.env](https://docs.docker.com/compose/environment-variables/variable-interpolation/#env-file) file and then either add them to your [compose.yml](https://github.com/plausible/community-edition/blob/dddf076d506088c7e5d542ca8df4bbf876cd406d/compose.yml#L55-L59) directly or create [compose.override.yml](https://docs.docker.com/compose/multiple-compose-files/merge/) and add them there to avoid git merge conflicts during an upgrade.
-
-Here's how to do the latter.
-
-1. Create the override compose file:
-
-    ```console
-    $ cat > compose.override.yml << EOF
-    services:
-      plausible:
-        environment:
-          - SMTP_HOST_ADDR
-    EOF
-    
-    $ echo "SMTP_HOST_ADDR=smtp.gmail.com" >> .env
-    ```
+Plausible CE is configured with environment variables. You can set them in your [.env](https://docs.docker.com/compose/environment-variables/variable-interpolation/#env-file) file and then either add them to your [compose.yml](https://github.com/plausible/community-edition/blob/dddf076d506088c7e5d542ca8df4bbf876cd406d/compose.yml#L55-L59) directly or create [compose.override.yml](https://docs.docker.com/compose/multiple-compose-files/merge/) and add them there to avoid git merge conflicts during an upgrade. Please see our dedicated [page](./compose-override) for how to do the latter.
 
 ## Required
 
