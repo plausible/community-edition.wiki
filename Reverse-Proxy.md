@@ -1,8 +1,10 @@
-This guide outlines how to set up a reverse proxy for Plausible CE using Caddy, Nginx, or Apache. The guide assumes you got here from [quickstart.](https://github.com/plausible/community-edition/tree/v2.1.2#quick-start)
+This guide outlines how to set up a reverse proxy for Plausible CE using Caddy, Nginx, or Apache. It assumes you arrived here from the [quickstart guide](https://github.com/plausible/community-edition/tree/v2.1.2#quick-start). 
+
+**Note**: Starting from version 2.1.2, a reverse proxy is no longer necessary since Plausible CE can handle HTTPS and automatic Let's Encrypt certificates as outlined in the quickstart. The Nginx and Apache configurations provided here have been contributed by the community and have not been tested by the maintainers.
 
 ## Expose Plausible
 
-To make it possible for the reverse proxy to reach Plausible, you would need to modify the `compose.override.yml` file to expose Plausible ports to the host:
+To allow the reverse proxy to communicate with Plausible, modify the `compose.override.yml` file to expose the Plausible ports to the host:
 
 ```console
 $ echo "HTTP_PORT=8000" >> .env
@@ -18,26 +20,12 @@ $ docker compose up -d
 
 $ curl --head http://localhost:8000
 HTTP/1.1 200 OK
-access-control-allow-credentials: true
-access-control-allow-origin: *
-access-control-expose-headers:
-cache-control: max-age=0, private, must-revalidate
-content-length: 15363
-content-type: text/html; charset=utf-8
-date: Tue, 24 Sep 2024 07:36:48 GMT
-referrer-policy: strict-origin-when-cross-origin
-server: Cowboy
-x-content-type-options: nosniff
-x-download-options: noopen
-x-frame-options: SAMEORIGIN
-x-permitted-cross-domain-policies: none
-x-request-id: F_gd-E81vrjy83UABkjh
-x-robots-tag: noindex, nofollow
+...
 ```
 
 ## Caddy
 
-Caddy automatically handles HTTPS and WebSockets with minimal configuration. Below is an example Caddyfile setup:
+Caddy automatically manages HTTPS and WebSockets with minimal configuration. Here’s a sample Caddyfile setup:
 
 ```caddyfile
 example.com {
@@ -45,7 +33,7 @@ example.com {
 }
 ```
 
-Replace `example.com` with your actual domain name. It needs to be the same as in `$BASE_URL`. Save this configuration in a file called `Caddyfile`, and then run Caddy with:
+Replace `example.com` with your actual domain name, which should match the `$BASE_URL`. Save this configuration in a file named `Caddyfile`, and then run Caddy with:
 
 ```shell
 $ caddy run --config /path/to/Caddyfile
@@ -76,17 +64,17 @@ server {
 }
 ```
 
-Replace `example.com` with your actual domain name. It needs to be the same as in `$BASE_URL`. To enable this configuration:
+Replace `example.com` with your actual domain name, matching the `$BASE_URL`. To enable this configuration:
 
 1. Save the configuration to a file named `plausible` in your Nginx configuration directory.
-1. Create a symbolic link in the `sites-enabled` directory:
+2. Create a symbolic link in the `sites-enabled` directory:
 
     ```shell
     $ cp /path/to/plausible /etc/nginx/sites-available/
     $ ln -s /etc/nginx/sites-available/plausible /etc/nginx/sites-enabled/plausible
     ```
 
-1. Restart Nginx:
+3. Restart Nginx:
 
     ```shell
     $ systemctl restart nginx
@@ -112,7 +100,7 @@ For Apache, use the following configuration in your `plausible.conf` file:
 </VirtualHost>
 ```
 
-Replace `example.com` with your actual domain name. It needs to be the same as in `$BASE_URL`. Follow these steps to set it up:
+Replace `example.com` with your actual domain name, which should match the `$BASE_URL`. Follow these steps to set it up:
 
 1. Enable the necessary Apache modules:
 
@@ -121,7 +109,7 @@ Replace `example.com` with your actual domain name. It needs to be the same as i
     $ systemctl restart apache2
     ```
 
-1. Copy the configuration to Apache’s configuration folder:
+2. Copy the configuration to Apache’s configuration folder:
 
     ```shell
     $ cp /path/to/plausible.conf /etc/apache2/sites-available/
