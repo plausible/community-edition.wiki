@@ -6,7 +6,7 @@ This guide outlines how to set up a reverse proxy for Plausible CE using Caddy, 
 
 To allow the reverse proxy to communicate with Plausible, modify the [compose.override.yml](compose-override) file to expose the Plausible ports to the host:
 
-```console
+```sh
 $ echo "HTTP_PORT=8000" >> .env
 
 $ cat > compose.override.yml << EOF
@@ -15,9 +15,12 @@ services:
     ports:
       - 127.0.0.1:8000:${HTTP_PORT}
 EOF
+```
 
+And then launch and sanity-check it:
+
+```console
 $ docker compose up -d
-
 $ curl --head http://localhost:8000
 HTTP/1.1 200 OK
 ...
