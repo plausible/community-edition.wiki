@@ -12,7 +12,10 @@ The default `latest` tag refers to the most recent stable version, but it's reco
 - **Minor version pinning:**  
   Use <kbd>ghcr.io/plausible/community-edition:v2.1</kbd> to allow only patch upgrades within version 2.1.
 
-Security patches and bug fixes are not backported, so upgrading is essential to ensure you receive the latest updates. New versions are announced on the [releases page](https://github.com/plausible/analytics/releases) and documented in the [Changelog](https://github.com/plausible/analytics/blob/master/CHANGELOG.md). To stay updated, you can subscribe to releases by clicking "Watch → Custom → Releases" on the [plausible/analytics](https://github.com/plausible/analytics) page.
+- **Patch version pinning:**  
+  Use <kbd>ghcr.io/plausible/community-edition:v2.1.2</kbd> to pin to a specific version. Recommended.
+
+Security patches and bug fixes are not backported, so upgrading is essential to ensure you receive the latest updates. New versions are announced on the [releases page](https://github.com/plausible/analytics/releases) and documented in the [Changelog](https://github.com/plausible/analytics/blob/master/CHANGELOG.md). To stay updated, you can subscribe to releases by clicking <kbd>Watch → Custom → Releases</kbd> on the [plausible/analytics](https://github.com/plausible/analytics) page.
 
 ### General Upgrade Steps
 
