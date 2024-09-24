@@ -4,7 +4,7 @@ This guide outlines how to set up a reverse proxy for Plausible CE using Caddy, 
 
 ## Expose Plausible
 
-To allow the reverse proxy to communicate with Plausible, modify the `compose.override.yml` file to expose the Plausible ports to the host:
+To allow the reverse proxy to communicate with Plausible, modify the [`compose.override.yml`](compose-override) file to expose the Plausible ports to the host:
 
 ```console
 $ echo "HTTP_PORT=8000" >> .env
@@ -33,7 +33,9 @@ example.com {
 }
 ```
 
-Replace `example.com` with your actual domain name, which should match the `$BASE_URL`. Save this configuration in a file named `Caddyfile`, and then run Caddy with:
+Replace `example.com` with your actual domain name, which should match the [`$BASE_URL`](configuration#base_url)
+
+Save this configuration in a file named `Caddyfile`, and then run Caddy with:
 
 ```shell
 $ caddy run --config /path/to/Caddyfile
@@ -64,7 +66,9 @@ server {
 }
 ```
 
-Replace `example.com` with your actual domain name, matching the `$BASE_URL`. To enable this configuration:
+Replace `example.com` with your actual domain name, matching the [`$BASE_URL`](configuration#base_url)
+
+To enable this configuration:
 
 1. Save the configuration to a file named `plausible` in your Nginx configuration directory.
 2. Create a symbolic link in the `sites-enabled` directory:
@@ -100,7 +104,9 @@ For Apache, use the following configuration in your `plausible.conf` file:
 </VirtualHost>
 ```
 
-Replace `example.com` with your actual domain name, which should match the `$BASE_URL`. Follow these steps to set it up:
+Replace `example.com` with your actual domain name, which should match the [`$BASE_URL`](configuration#base_url)
+
+Follow these steps to set it up:
 
 1. Enable the necessary Apache modules:
 
