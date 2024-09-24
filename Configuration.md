@@ -1,4 +1,6 @@
-Plausible CE is configured with environment variables. The environment variables listed in this page can be set in your [.env](https://docs.docker.com/compose/environment-variables/variable-interpolation/#env-file) file that was created during [quickstart.](https://github.com/plausible/community-edition/tree/v2.1.2#quick-start)
+Plausible CE is configured with environment variables.
+
+The environment variables listed on this page can be set in your [.env](https://docs.docker.com/compose/environment-variables/variable-interpolation/#env-file) file that was created during [quickstart.](https://github.com/plausible/community-edition/tree/v2.1.2#quick-start)
 
 ## Required
 
