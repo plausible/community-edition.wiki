@@ -1,10 +1,10 @@
-This guide outlines how to set up a reverse proxy for Plausible CE using Caddy, Nginx, or Apache. It assumes you arrived here from the [quickstart guide](https://github.com/plausible/community-edition/tree/v2.1.2#quick-start). 
+This guide outlines how to set up a reverse proxy for Plausible CE using Caddy, Nginx, or Apache. It assumes you arrived here from the [quickstart guide.](https://github.com/plausible/community-edition/tree/v2.1.2#quick-start)
 
 **Note**: Starting from version 2.1.2, a reverse proxy is no longer necessary since Plausible CE can handle HTTPS and automatic Let's Encrypt certificates as outlined in the quickstart. The Nginx and Apache configurations provided here have been contributed by the community and have not been tested by the maintainers.
 
 ## Expose Plausible
 
-To allow the reverse proxy to communicate with Plausible, modify the [`compose.override.yml`](compose-override) file to expose the Plausible ports to the host:
+To allow the reverse proxy to communicate with Plausible, modify the [compose.override.yml](compose-override) file to expose the Plausible ports to the host:
 
 ```console
 $ echo "HTTP_PORT=8000" >> .env
@@ -33,7 +33,7 @@ example.com {
 }
 ```
 
-Replace `example.com` with your actual domain name, which should match the [`$BASE_URL`](configuration#base_url)
+Replace `example.com` with your actual domain name, which should match the [$BASE_URL](configuration#base_url)
 
 Save this configuration in a file named `Caddyfile`, and then run Caddy with:
 
@@ -66,7 +66,7 @@ server {
 }
 ```
 
-Replace `example.com` with your actual domain name, matching the [`$BASE_URL`](configuration#base_url)
+Replace `example.com` with your actual domain name, matching the [$BASE_URL](configuration#base_url)
 
 To enable this configuration:
 
@@ -104,7 +104,7 @@ For Apache, use the following configuration in your `plausible.conf` file:
 </VirtualHost>
 ```
 
-Replace `example.com` with your actual domain name, which should match the [`$BASE_URL`](configuration#base_url)
+Replace `example.com` with your actual domain name, which should match the [$BASE_URL](configuration#base_url)
 
 Follow these steps to set it up:
 
