@@ -1,5 +1,7 @@
 This wiki provides guides and information to help you self-host and manage Plausible CE. Below is a list of available topics with descriptions to assist you in navigating the resources.
 
+---
+
 ### [Configuration](configuration)
 An overview of environment variables available to configure your self-hosted Plausible CE instance.
 
