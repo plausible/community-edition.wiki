@@ -15,7 +15,7 @@ SECRET_KEY_BASE=As0fZsJlUpuFYSthRjT5Yflg/NlxkFKPRro72xMLXF8yInZ60s6xGGXYVqml+XN1
 HTTP_PORT=8000
 ```
 
-And modify the [compose.override.yml](compose-override) file to expose the Plausible ports to the host:
+And modify the [compose.override.yml](compose-override) file to expose that port to the host:
 ```sh
 $ cat > compose.override.yml << EOF
 services:
