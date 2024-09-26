@@ -205,7 +205,7 @@ The host address of your SMTP relay. If not set, the SMTP client tries to send t
 
 #### SMTP_HOST_PORT
 
-Default: `25`
+Default: `587`
 
 The port of your SMTP relay.
 
@@ -216,6 +216,12 @@ The username/email in case SMTP auth is required on your SMTP relay.
 #### SMTP_USER_PWD
 
 The password in case SMTP auth is required on your SMTP relay.
+
+#### SMTP_HOST_SSL_ENABLED
+
+Default: `false`
+
+Configures whether SMTPS (SMTP over SSL) is enabled for SMTP connection, e.g. when you use port 465.
 
 ---
 
