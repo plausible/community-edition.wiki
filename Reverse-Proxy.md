@@ -4,16 +4,19 @@ This guide outlines how to set up a reverse proxy for Plausible CE using Caddy, 
 
 ## Expose Plausible
 
-To allow the reverse proxy to communicate with Plausible, modify the [compose.override.yml](compose-override) file to expose the Plausible ports to the host:
+To allow the reverse proxy to communicate with Plausible, set the HTTP port on which you want Plausible to listen:
 
-```sh
+```console
 $ echo "HTTP_PORT=8000" >> .env
 
 $ cat .env
 BASE_URL=https://plausible.example.com
 SECRET_KEY_BASE=As0fZsJlUpuFYSthRjT5Yflg/NlxkFKPRro72xMLXF8yInZ60s6xGGXYVqml+XN1
 HTTP_PORT=8000
+```
 
+And modify the [compose.override.yml](compose-override) file to expose the Plausible ports to the host:
+```sh
 $ cat > compose.override.yml << EOF
 services:
   plausible:
