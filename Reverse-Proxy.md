@@ -25,7 +25,7 @@ services:
 EOF
 ```
 
-And then launch and sanity-check it:
+Then launch and sanity-check it:
 
 ```console
 $ docker compose up -d
