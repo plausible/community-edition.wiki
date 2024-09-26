@@ -9,6 +9,11 @@ To allow the reverse proxy to communicate with Plausible, modify the [compose.ov
 ```sh
 $ echo "HTTP_PORT=8000" >> .env
 
+$ cat .env
+BASE_URL=https://plausible.example.com
+SECRET_KEY_BASE=As0fZsJlUpuFYSthRjT5Yflg/NlxkFKPRro72xMLXF8yInZ60s6xGGXYVqml+XN1
+HTTP_PORT=8000
+
 $ cat > compose.override.yml << EOF
 services:
   plausible:
@@ -31,12 +36,12 @@ HTTP/1.1 200 OK
 Caddy automatically manages HTTPS and WebSockets with minimal configuration. Here’s a sample Caddyfile setup:
 
 ```caddyfile
-example.com {
+plausible.example.com {
     reverse_proxy localhost:8000
 }
 ```
 
-Replace `example.com` with your actual domain name, which should match the [$BASE_URL](configuration#base_url)
+Replace `plausible.example.com` with your actual domain name, which should match the [$BASE_URL](configuration#base_url)
 
 Save this configuration in a file named `Caddyfile`, and then run Caddy with:
 
@@ -50,7 +55,7 @@ For Nginx, use the following server block configuration:
 
 ```nginx
 server {
-    server_name example.com;
+    server_name plausible.example.com;
 
     listen 80;
     listen [::]:80;
@@ -69,7 +74,7 @@ server {
 }
 ```
 
-Replace `example.com` with your actual domain name, matching the [$BASE_URL](configuration#base_url)
+Replace `plausible.example.com` with your actual domain name, matching the [$BASE_URL](configuration#base_url)
 
 To enable this configuration:
 
@@ -93,8 +98,8 @@ For Apache, use the following configuration in your `plausible.conf` file:
 
 ```apache
 <VirtualHost *:80>
-    ServerAdmin admin@example.com
-    ServerName example.com
+    ServerAdmin admin@plausible.example.com
+    ServerName plausible.example.com
 
     ProxyPreserveHost On
     ProxyAddHeaders On
@@ -107,7 +112,7 @@ For Apache, use the following configuration in your `plausible.conf` file:
 </VirtualHost>
 ```
 
-Replace `example.com` with your actual domain name, which should match the [$BASE_URL](configuration#base_url)
+Replace `plausible.example.com` with your actual domain name, which should match the [$BASE_URL](configuration#base_url)
 
 Follow these steps to set it up:
 
