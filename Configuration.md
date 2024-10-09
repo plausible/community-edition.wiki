@@ -59,7 +59,7 @@ TOTP_VAULT_KEY=dsxvbn3jxDd16az2QpsX5B8O+llxjQ2SJE2i5Bzx38I=
 
 #### DISABLE_REGISTRATION
 
-Default: `true`
+Default: `invite_only`
 
 Restricts registration of new users. Possible values are `true` (full restriction), `false` (no restriction), and `invite_only` (only the invited users can register).
 
