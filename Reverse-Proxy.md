@@ -1,6 +1,6 @@
 This guide outlines how to set up a reverse proxy for Plausible CE using Caddy, Nginx, or Apache. It assumes you arrived here from the [quickstart guide.](https://github.com/plausible/community-edition/tree/v2.1.3#quick-start)
 
-**Note**: Starting from version 2.1.2, a reverse proxy is no longer necessary since Plausible CE can handle HTTPS and automatic Let's Encrypt certificates as outlined in the quickstart. The Nginx and Apache configurations provided here have been contributed by the community and have not been tested by the maintainers.
+**Note**: Starting from version [2.1.2,](https://github.com/plausible/analytics/discussions/4618) a reverse proxy is no longer necessary since Plausible CE can handle HTTPS and automatic Let's Encrypt certificates as outlined in the quickstart. The Nginx and Apache configurations provided here have been contributed by the community and have not been tested by the maintainers.
 
 ## Expose Plausible
 
