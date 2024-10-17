@@ -1,2 +1,2 @@
 > [!NOTE]
-> **Plausible CE** is funded by our cloud subscribers. So if you know someone who might find [**Plausible Cloud**](https://plausible.io/?utm_medium=wiki&utm_source=CE) useful, please let them know about us!
+> **Plausible CE** is funded by our cloud subscribers. So if you know someone who might find [**Plausible Cloud**](https://plausible.io/?utm_medium=Social&utm_source=GitHub&utm_campaign=wiki) useful, please let them know about us!
