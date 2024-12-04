@@ -189,7 +189,7 @@ Instead of the default, you can replace this with <kbd>Bamboo.PostmarkAdapter</k
 
 #### MAILER_EMAIL
 
-Default: `hello@${hostname $BASE_URL}`
+Default: `plausible@${hostname $BASE_URL}`
 
 The email id to use for as _from_ address of all communications from Plausible.
 
