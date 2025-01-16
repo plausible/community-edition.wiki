@@ -149,7 +149,7 @@ Optionally, you can provide a different database. For example, you can use [MaxM
 
 Default: `/app/lib/plausible-0.0.1/priv/geodb/dbip-country.mmdb.gz`
 
-This database is used to lookup GeoName IDs for IP addresses. If not set, defaults to the [file](https://github.com/plausible/analytics/blob/v2.1.1/Dockerfile#L47) shipped within the container image.
+This database is used to lookup GeoName IDs for IP addresses. If not set, defaults to the [file](https://github.com/plausible/analytics/blob/b096057eef28f25f8223cb625dfd3303ffce521a/Dockerfile#L49) shipped within the container image.
 
 ---
 
