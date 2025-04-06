@@ -37,6 +37,18 @@ SECRET_KEY_BASE=GLVzDZW04FzuS1gMcmBRVhwgd4Gu9YmSl/k/TqfTUXti7FLBd7aflXeQDdwCj6Cz
 
 ## Optional
 
+### Docker Secrets Support
+
+Plausible CE supports Docker secrets for storing sensitive configuration values. This allows you to keep credentials and other secrets separate from your environment configuration.
+
+#### CONFIG_DIR
+
+Default: `/run/secrets`
+
+This environment variable specifies the directory where Plausible will look for configuration files. When a file with the same name as an environment variable exists in this directory, the contents of that file will be used instead of the environment variable.
+
+For example, if you have a file `/run/secrets/SECRET_KEY_BASE` containing your secret key, Plausible will use that value instead of looking for a `SECRET_KEY_BASE` environment variable.
+
 ### Registration
 
 #### TOTP_VAULT_KEY
