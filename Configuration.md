@@ -271,3 +271,49 @@ Enter your Mandrill API key.
 #### SENDGRID_API_KEY
 
 Enter your SendGrid API key.
+
+## Advanced Configuration
+
+#### EXTRA_CONFIG_PATH
+
+Allows you to specify the path to an additional Elixir configuration file that will be imported and applied to your Plausible instance. This provides an escape hatch for configurations not covered by environment variables.
+
+```env
+EXTRA_CONFIG_PATH=/app/my_config.exs
+```
+
+This is useful for advanced configuration needs, such as custom database settings, custom authentication mechanisms, or other specialized configurations.
+
+#### Configuration Example
+
+1. Create a custom configuration file (e.g., `my_config.exs`):
+
+```elixir
+import Config
+
+config :plausible, Plausible.Repo,
+  after_connect: {Postgrex, :query!, ["SET search_path TO global_prefix", []]}
+```
+
+2. Create or update your [`compose.override.yml`](https://github.com/plausible/community-edition/wiki/Compose-Override) to mount this file into the container:
+
+```yaml
+services:
+  plausible:
+    volumes:
+      - ./my_config.exs:/app/my_config.exs
+    environment:
+      - EXTRA_CONFIG_PATH=/app/my_config.exs
+```
+
+3. Run your Docker Compose commands as usual:
+
+```console
+$ docker compose up -d
+```
+
+> [!NOTE]
+> Using `compose.override.yml` instead of modifying the default `compose.yml` is recommended as it prevents merge conflicts when updating Plausible CE.
+
+> [!WARNING]
+> This is an advanced feature and should be used with caution. Incorrect configurations could prevent Plausible from starting properly or cause unexpected behavior.
