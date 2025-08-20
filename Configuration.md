@@ -20,7 +20,7 @@ BASE_URL=https://plausible.example.com
 
 Configures the secret used for sessions in the dashboard and for generating other secrets like TOTP Vault Key.
 
-It doesn't have any defaults and needs to be provided. It needs to be at least 64 bytes long.
+It doesn't have any defaults and needs to be provided. It needs to be at least **64 bytes** long.
 
 It can be generated with OpenSSL:
 
