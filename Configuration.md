@@ -109,7 +109,9 @@ Configures the port to bind the listen socket for the HTTPS web server.
 
 ### Database
 
-Plausible uses PostgreSQL for storing user data and ClickHouse -- for analytics data.
+Plausible uses PostgreSQL for storing user data and ClickHouse -- for analytics data. 
+
+The values of DATABASE_URL and CLICKHOUSE_DATABASE_URL are used to configure the database connections and must be in the format of [Ecto.Repo :url parameter](https://hexdocs.pm/ecto/Ecto.Repo.html#module-urls).
 
 ---
 
@@ -118,7 +120,6 @@ Plausible uses PostgreSQL for storing user data and ClickHouse -- for analytics 
 Default: `postgres://postgres:postgres@plausible_db:5432/plausible_db`
 
 Configures the URL for PostgreSQL database.
-
 ---
 
 #### CLICKHOUSE_DATABASE_URL
